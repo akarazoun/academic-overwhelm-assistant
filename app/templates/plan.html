@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Plan</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 24px; max-width: 1100px; }
+    .card { border:1px solid #ddd; border-radius:12px; padding:16px; margin:12px 0; }
+    .row { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; }
+    input, select { padding:6px; }
+    table { width:100%; border-collapse: collapse; }
+    th, td { border-bottom:1px solid #eee; padding:8px; vertical-align: top; }
+    .warn { color:#b45309; }
+    .ok { color:#065f46; }
+    a { text-decoration:none; }
+    .pill { display:inline-block; padding:2px 8px; border:1px solid #ddd; border-radius:999px; font-size:12px; }
+    .note { margin: 12px 0; padding: 10px 12px; border:1px solid #e6e6e6; border-radius:12px; background:#fafafa; }
+  </style>
+</head>
+<body>
+  <h1>Plan</h1>
+  <p><a href="/">← Home</a> · <a href="/tasks">Tasks →</a></p>
+
+  <div class="note" role="status" aria-live="polite">
+    <strong>You’re doing okay.</strong> This plan is a suggestion, not a judgment — you can regenerate anytime.
+  </div>
+
+  <div class="card">
+    <h2>Generate / refresh plan</h2>
+
+    <div class="row">
+      <form method="post" action="/plan/generate" class="row">
+        <div>
+          <label>Hours/day</label><br/>
+          <input name="hours_per_day" type="number" step="0.25" value="{{ plan.hours_per_day if plan else 1.0 }}" />
+        </div>
+        <div>
+          <label>Block minutes</label><br/>
+          <input name="block_minutes" type="number" value="{{ plan.block_minutes if plan else 25 }}" />
+        </div>
+        <div>
+          <label>Stress</label><br/>
+          <select name="stress_level">
+            {% set s = plan.stress_level if plan else 'medium' %}
+            <option value="low" {{ 'selected' if s=='low' else '' }}>low</option>
+            <option value="medium" {{ 'selected' if s=='medium' else '' }}>medium</option>
+            <option value="high" {{ 'selected' if s=='high' else '' }}>high</option>
+          </select>
+        </div>
+        <div>
+          <button type="submit">Generate</button>
+        </div>
+      </form>
+
+      <form method="post" action="/plan/behind" class="row" style="margin-left:auto;">
+        <input type="hidden" name="hours_per_day" value="{{ plan.hours_per_day if plan else 1.0 }}" />
+        <input type="hidden" name="block_minutes" value="{{ plan.block_minutes if plan else 25 }}" />
+        <input type="hidden" name="stress_level" value="{{ plan.stress_level if plan else 'medium' }}" />
+        <button type="submit" title="Regenerate and prioritize overdue tasks">I’m behind</button>
+      </form>
+    </div>
+
+    <p class="pill">Open tasks: {{ tasks|selectattr('status','ne','done')|list|length }}</p>
+    {% if plan %}
+      <p class="pill">Generated: {{ plan.generated_on }}{% if plan.behind %} · behind mode{% endif %}</p>
+    {% endif %}
+  </div>
+
+  {% if not plan %}
+    <div class="card">
+      <p>No plan yet. Click <b>Generate</b>.</p>
+    </div>
+  {% else %}
+    {% if plan.warnings %}
+      <div class="card warn">
+        <h3>Warnings</h3>
+        <ul>
+          {% for w in plan.warnings %}
+            <li>{{ w }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <div class="card">
+      <h2>Schedule</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 140px;">Day</th>
+            <th>Blocks</th>
+            <th style="width: 120px;">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for d in plan.days %}
+            <tr>
+              <td>{{ d.day }}</td>
+              <td>
+                {% if d.blocks %}
+                  <ul style="margin:0; padding-left:18px;">
+                    {% for b in d.blocks %}
+                      <li>{{ b.title }} — {{ b.minutes }} min</li>
+                    {% endfor %}
+                  </ul>
+                {% else %}
+                  <span class="ok">Rest / buffer</span>
+                {% endif %}
+              </td>
+              <td>{{ d.total_minutes }} min</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+</body>
+</html>

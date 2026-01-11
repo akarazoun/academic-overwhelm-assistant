@@ -1,0 +1,46 @@
+[
+  {
+    "id": "a2b4d",
+    "title": "Assignment 2",
+    "due_date": "2024-01-18",
+    "estimated_minutes": null,
+    "priority": "high",
+    "status": "todo",
+    "notes": null,
+    "created_at": "2026-01-10T21:05:09.414060",
+    "updated_at": "2026-01-10T21:05:09.414060"
+  },
+  {
+    "id": "c7e91",
+    "title": "Read Chapters 4 & 5",
+    "due_date": null,
+    "estimated_minutes": null,
+    "priority": "medium",
+    "status": "todo",
+    "notes": null,
+    "created_at": "2026-01-10T21:05:09.414060",
+    "updated_at": "2026-01-10T21:05:09.414060"
+  },
+  {
+    "id": "f13a5",
+    "title": "Write 5-page report",
+    "due_date": null,
+    "estimated_minutes": null,
+    "priority": "high",
+    "status": "todo",
+    "notes": "Submit PDF on OWL.",
+    "created_at": "2026-01-10T21:05:09.414060",
+    "updated_at": "2026-01-10T21:05:09.414060"
+  },
+  {
+    "id": "b8c63",
+    "title": "Quiz",
+    "due_date": "2024-01-15",
+    "estimated_minutes": null,
+    "priority": "high",
+    "status": "todo",
+    "notes": null,
+    "created_at": "2026-01-10T21:05:09.414060",
+    "updated_at": "2026-01-10T21:05:09.414060"
+  }
+]

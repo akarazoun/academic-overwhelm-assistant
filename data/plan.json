@@ -1,0 +1,40 @@
+{
+  "title": "Catch Up Plan",
+  "mode": "behind",
+  "days": [
+    {
+      "date": "2026-01-11",
+      "items": [
+        "Work on Quiz (due 2024-01-15)",
+        "Begin Assignment 2 (due 2024-01-18)"
+      ]
+    },
+    {
+      "date": "2026-01-12",
+      "items": [
+        "Finalize Quiz",
+        "Continue Assignment 2"
+      ]
+    },
+    {
+      "date": "2026-01-13",
+      "items": [
+        "Finish Assignment 2",
+        "Start writing report"
+      ]
+    },
+    {
+      "date": "2026-01-14",
+      "items": [
+        "Continue writing report",
+        "Read Chapters 4 & 5"
+      ]
+    },
+    {
+      "date": "2026-01-15",
+      "items": [
+        "Complete the report"
+      ]
+    }
+  ]
+}

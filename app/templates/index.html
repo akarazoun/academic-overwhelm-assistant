@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>SheHacks Planner</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 24px; max-width: 960px; }
+    textarea { width: 100%; min-height: 200px; }
+    .row { display:flex; gap:16px; flex-wrap:wrap; }
+    .card { border:1px solid #ddd; border-radius:12px; padding:16px; margin:12px 0; }
+    a { text-decoration:none; }
+    .pill { display:inline-block; padding:2px 8px; border:1px solid #ddd; border-radius:999px; font-size:12px; }
+    .note { background:#f6f7ff; border:1px solid #e4e6ff; border-radius:12px; padding:12px 14px; margin: 12px 0 18px; }
+  </style>
+</head>
+<body>
+  <h1>SheHacks Planner</h1>
+  <div class="note" role="status" aria-live="polite">
+    <strong>You’re doing okay.</strong> If this feels like a lot, start small — paste your syllabus and click Extract.
+  </div>
+  <div class="row">
+    <div class="card" style="flex: 1 1 420px;">
+      <h2>1) Paste syllabus text</h2>
+      <form method="post" action="/extract">
+        <textarea name="syllabus_text" placeholder="Paste your syllabus text here..."></textarea>
+        <p><button type="submit">Extract tasks</button></p>
+      </form>
+    </div>
+
+    <div class="card" style="flex: 1 1 420px;">
+      <h2>2) Next steps</h2>
+      <p><a href="/tasks">Open Tasks</a></p>
+      <p><a href="/plan">Open Plan</a></p>
+
+      <hr/>
+      <p class="pill">Tasks: {{ tasks|length }}</p>
+      {% if plan %}
+        <p class="pill">Plan generated: {{ plan.generated_on }}</p>
+      {% else %}
+        <p class="pill">No plan yet</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>What’s new</h2>
+    <ul>
+      <li>Edit tasks (title, due date, estimate, priority, status)</li>
+      <li>“I’m behind” button: regenerates plan prioritizing overdue tasks</li>
+    </ul>
+  </div>
+</body>
+</html>
